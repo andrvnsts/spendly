@@ -1,0 +1,138 @@
+.modal.delete-modal {
+  width: min(420px, calc(100vw - 40px));
+  padding: 30px;
+  overflow: visible;
+  text-align: center;
+}
+
+.modal.delete-modal .delete-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 15px;
+  border-radius: 16px;
+  background: #fff0ed;
+  color: #cf4d43;
+  box-shadow: 0 8px 22px rgba(212, 76, 65, 0.1);
+}
+
+.modal.delete-modal h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+}
+
+.modal.delete-modal .delete-title-line {
+  max-width: 320px;
+  margin: 0 auto 8px;
+  overflow: hidden;
+  color: #52697c;
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal.delete-modal .delete-description {
+  max-width: 320px;
+  margin: 0 auto;
+  color: #718397;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal.delete-modal .confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.modal.delete-modal .danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f26d62, #d94f46);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 10px 22px rgba(217, 79, 70, 0.2);
+}
+
+.modal.delete-modal .danger-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 13px 25px rgba(217, 79, 70, 0.27);
+}
+
+:root[data-theme="dark"] .modal.delete-modal .delete-icon {
+  background: #3a211f;
+  color: #ff948a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="dark"] .modal.delete-modal .delete-title-line {
+  color: #aac0cd;
+}
+
+:root[data-theme="dark"] .modal.delete-modal .delete-description {
+  color: #8fa4b4;
+}
+
+@media (max-height: 720px) {
+  .modal.delete-modal {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal.delete-modal {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .modal.delete-modal .delete-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 13px;
+  }
+
+  .modal.delete-modal h2 {
+    font-size: 22px;
+  }
+
+  .modal.delete-modal .delete-title-line,
+  .modal.delete-modal .delete-description {
+    max-width: 100%;
+  }
+
+  .modal.delete-modal .confirm-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 430px) {
+  .modal.delete-modal {
+    width: calc(100vw - 20px);
+  }
+}
+
+@media (max-width: 360px) {
+  .modal.delete-modal {
+    padding: 20px 15px;
+  }
+
+  .modal.delete-modal .confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .modal.delete-modal .confirm-actions>* {
+    width: 100%;
+  }
+}

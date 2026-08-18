@@ -1,0 +1,792 @@
+.welcome-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 0;
+}
+
+.welcome-row h1 {
+  margin: 5px 0 4px;
+  color: #071a2c;
+  font-size: 31px;
+  letter-spacing: -1px;
+}
+
+.page-title-row h1 {
+  margin: 0;
+  color: #071a2c;
+  font-size: 31px;
+  letter-spacing: -1.15px;
+}
+
+.welcome-row p {
+  margin: 0;
+  color: #76889b;
+  font-size: 13px;
+}
+
+.page-title-row p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.overview-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.top-grid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 0.8fr);
+}
+
+.lower-grid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 0.8fr);
+  margin-top: 20px;
+}
+
+.balance-card {
+  position: relative;
+  min-height: 292px;
+  padding: 30px 32px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #075783 0%, #078f9c 45%, #27cec2 100%);
+  color: white;
+  box-shadow: 0 22px 48px rgba(5, 113, 135, 0.25);
+}
+
+.balance-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.balance-glow.one {
+  top: -155px;
+  right: -85px;
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(circle, rgba(126, 255, 232, 0.38), transparent 68%);
+}
+
+.balance-glow.two {
+  bottom: -200px;
+  left: 28%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(83, 176, 255, 0.34), transparent 70%);
+}
+
+.balance-card h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin: 10px 0 23px;
+  overflow: hidden;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month-summary {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.month-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.month-summary .summary-income {
+  border-color: rgba(137, 255, 214, 0.16);
+  background: linear-gradient(
+    135deg,
+    rgba(83, 255, 193, 0.13),
+    rgba(83, 255, 193, 0.025)
+  );
+}
+
+.month-summary .summary-expense {
+  border-color: rgba(255, 177, 166, 0.16);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 132, 117, 0.14),
+    rgba(255, 132, 117, 0.025)
+  );
+}
+
+.month-summary .summary-label {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+}
+
+.month-summary strong {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 20px;
+  letter-spacing: -0.35px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.month-summary .positive {
+  color: #86ffcf;
+  text-shadow: 0 0 22px rgba(79, 255, 189, 0.42);
+}
+
+.month-summary .negative {
+  color: #ffc0b8;
+  text-shadow: 0 0 22px rgba(255, 112, 94, 0.38);
+}
+
+.month-summary .summary-income .money-value,
+.month-summary .summary-income .money-suffix {
+  color: #79f2c0 !important;
+}
+
+.month-summary .summary-expense .money-value,
+.month-summary .summary-expense .money-suffix {
+  color: #ff9a8f !important;
+}
+
+.balance-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.balance-actions button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #17384d;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(5, 46, 68, 0.13);
+}
+
+.balance-actions button:hover {
+  transform: translateY(-1px);
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(5, 46, 68, 0.16);
+}
+
+.balance-actions i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: white;
+  font-style: normal;
+}
+
+.balance-actions i.income {
+  background: #0aa888;
+}
+
+.balance-actions i.expense {
+  background: #ff7867;
+}
+
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 292px;
+  padding: 27px 27px 24px;
+}
+
+.budget-card.over-budget {
+  border-color: #f4d4cf;
+  box-shadow: 0 18px 50px rgba(151, 67, 57, 0.09);
+}
+
+.budget-card .section-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.budget-card .section-head h3 {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-card .section-head h3 small {
+  display: inline;
+  white-space: nowrap;
+}
+
+.donut {
+  --pct: 0deg;
+  display: grid;
+  flex: 0 0 114px;
+  place-items: center;
+  width: 114px;
+  height: 114px;
+  min-width: 114px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: conic-gradient(#0d9e98 0 var(--pct), #e8eff4 var(--pct) 360deg);
+  box-shadow: inset 0 0 20px rgba(4, 97, 113, 0.08);
+  transition: box-shadow 0.2s ease;
+}
+
+.donut.danger {
+  background: conic-gradient(#f06459 0 var(--pct), #ffe9e5 var(--pct) 360deg);
+  box-shadow:
+    0 0 0 6px rgba(240, 100, 89, 0.07),
+    inset 0 0 20px rgba(184, 59, 47, 0.1);
+}
+
+.donut > div {
+  display: grid;
+  place-content: center;
+  width: 82px;
+  height: 82px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: white;
+  text-align: center;
+}
+
+.donut strong {
+  font-size: 22px;
+}
+
+.donut strong.compact-percent {
+  font-size: 16px;
+  letter-spacing: -0.6px;
+}
+
+.donut span {
+  color: #8494a5;
+  font-size: 10px;
+}
+
+.budget-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  margin: 24px 0 20px;
+  padding: 17px 0;
+  border-top: 1px solid #edf1f5;
+}
+
+.budget-copy > span,
+.budget-copy > small {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-copy > span {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.budget-copy small {
+  color: #8291a0;
+}
+
+.budget-copy .budget-ok {
+  color: #088d83;
+}
+
+.budget-copy .budget-alert {
+  color: #dc554b;
+}
+
+.budget-copy small .money-value,
+.budget-copy small .money-suffix {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.budget-warning {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #a8443c;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.budget-warning strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #c84940;
+}
+
+.budget-card > .secondary-button {
+  margin-top: auto;
+}
+
+.chart-card,
+.recent-card {
+  min-height: 365px;
+  padding: 25px 26px;
+}
+
+.chart-card .section-head > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chart-card .section-head h3 {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section-head.simple {
+  align-items: flex-start;
+}
+
+.section-head.simple h3 {
+  margin-top: 6px;
+  font-size: 20px;
+}
+
+.text-button {
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #1680d6;
+  font-weight: 800;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.empty-compact {
+  padding: 28px 0;
+  color: #8b9aaa;
+  text-align: center;
+}
+
+:root[data-theme="dark"] .welcome-row p,
+:root[data-theme="dark"] .page-title-row p {
+  color: #8298a9;
+}
+
+:root[data-theme="dark"] .balance-card {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(88, 238, 219, 0.28), transparent 24%),
+    linear-gradient(120deg, #074868 0%, #087c87 46%, #19aea8 100%);
+  box-shadow: 0 24px 58px rgba(0, 94, 111, 0.28);
+}
+
+:root[data-theme="dark"] .month-summary > div {
+  border-color: rgba(221, 255, 251, 0.13);
+  background: rgba(3, 30, 42, 0.24);
+}
+
+:root[data-theme="dark"] .balance-actions .income-action,
+:root[data-theme="dark"] .balance-actions .expense-action {
+  border: 1px solid rgba(134, 181, 194, 0.2);
+  background: rgba(9, 39, 49, 0.72);
+  color: #eef8fa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme="dark"] .balance-actions .income-action:hover,
+:root[data-theme="dark"] .balance-actions .expense-action:hover {
+  border-color: rgba(151, 202, 214, 0.3);
+  background: rgba(13, 50, 61, 0.88);
+}
+
+:root[data-theme="dark"] .balance-actions .income-action i {
+  background: #35d9ae;
+  color: #062034 !important;
+  text-shadow: none;
+}
+
+:root[data-theme="dark"] .balance-actions .expense-action i {
+  background: #ff8a7d;
+  color: #062034 !important;
+  text-shadow: none;
+}
+
+:root[data-theme="dark"] .budget-card.over-budget {
+  border-color: #57352f;
+  box-shadow: 0 18px 50px rgba(65, 18, 15, 0.25);
+}
+
+:root[data-theme="dark"] .donut {
+  background: conic-gradient(#58e5d7 0 var(--pct), #203847 var(--pct) 360deg);
+  box-shadow:
+    0 0 0 5px rgba(69, 222, 208, 0.035),
+    inset 0 0 18px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .donut.danger {
+  background: conic-gradient(#ff9488 0 var(--pct), #4b302f var(--pct) 360deg);
+  box-shadow:
+    0 0 0 5px rgba(255, 129, 117, 0.045),
+    inset 0 0 18px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="dark"] .donut > div {
+  background: #0b1b27;
+}
+
+:root[data-theme="dark"] .donut strong {
+  color: #f3fbfd;
+}
+
+:root[data-theme="dark"] .donut span {
+  color: #8ca0b0;
+}
+
+:root[data-theme="dark"] .budget-copy .budget-ok {
+  color: #74f0d2;
+}
+
+:root[data-theme="dark"] .budget-copy .budget-alert {
+  color: #ffaaa0;
+}
+
+:root[data-theme="dark"] .budget-warning {
+  border: 1px solid rgba(255, 141, 129, 0.1);
+  background: rgba(119, 48, 42, 0.38);
+  color: #ffc0b8;
+}
+
+:root[data-theme="dark"] .budget-warning strong {
+  color: #ff9186;
+}
+
+:root[data-theme="dark"] .text-button {
+  color: #55aaff;
+}
+
+@media (max-width: 1080px) {
+  .top-grid,
+  .lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .budget-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .welcome-row {
+    margin-bottom: 16px;
+    padding: 0;
+  }
+
+  .welcome-row h1,
+  .page-title-row h1 {
+    font-size: 27px;
+    letter-spacing: -0.85px;
+  }
+
+  .welcome-row p,
+  .page-title-row p {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .overview-grid {
+    gap: 16px;
+  }
+
+  .lower-grid {
+    margin-top: 16px;
+  }
+
+  .balance-card {
+    min-height: 0;
+    padding: 22px 20px;
+    border-radius: 21px;
+  }
+
+  .balance-card h2 {
+    margin: 10px 0 20px;
+    font-size: clamp(31px, 7vw, 38px);
+    letter-spacing: -1.5px;
+  }
+
+  .month-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 14px 0;
+  }
+
+  .month-summary > div {
+    padding: 9px 10px;
+  }
+
+  .month-summary .summary-label {
+    font-size: 11.5px;
+  }
+
+  .month-summary strong {
+    font-size: 18px;
+  }
+
+  .balance-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .balance-actions button {
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 9px;
+    font-size: 13px;
+  }
+
+  .balance-actions i {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .budget-card {
+    padding: 22px 20px;
+  }
+
+  .budget-card .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .budget-card .section-head h3 {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  .donut {
+    flex-basis: 98px;
+    width: 98px;
+    height: 98px;
+    min-width: 98px;
+  }
+
+  .donut > div {
+    width: 70px;
+    height: 70px;
+  }
+
+  .donut strong {
+    font-size: 20px;
+  }
+
+  .budget-copy {
+    margin: 20px 0 18px;
+    padding: 15px 0;
+  }
+
+  .budget-copy > span {
+    font-size: 17px;
+  }
+
+  .chart-card,
+  .recent-card {
+    min-height: 0;
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-row h1,
+  .page-title-row h1 {
+    font-size: 25px;
+  }
+
+  .balance-card {
+    padding: 20px 15px;
+    border-radius: 19px;
+  }
+
+  .balance-card h2 {
+    font-size: 30px;
+    letter-spacing: -1.2px;
+  }
+
+  .month-summary {
+    gap: 7px;
+    padding: 13px 0;
+  }
+
+  .month-summary > div {
+    padding: 8px;
+  }
+
+  .month-summary .summary-label {
+    font-size: 10.5px;
+  }
+
+  .month-summary strong {
+    font-size: 17px;
+  }
+
+  .balance-actions {
+    gap: 7px;
+  }
+
+  .balance-actions button {
+    min-height: 44px;
+    gap: 6px;
+    padding: 9px 7px;
+    font-size: 12.5px;
+  }
+
+  .balance-actions i {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .budget-card {
+    padding: 20px 16px;
+  }
+
+  .budget-card .section-head {
+    gap: 12px;
+  }
+
+  .budget-card .section-head h3 {
+    font-size: 20px;
+  }
+
+  .donut {
+    flex-basis: 88px;
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+  }
+
+  .donut > div {
+    width: 64px;
+    height: 64px;
+  }
+
+  .donut strong {
+    font-size: 18px;
+  }
+
+  .donut span {
+    font-size: 9px;
+  }
+
+  .budget-copy {
+    margin: 18px 0 16px;
+    padding: 14px 0;
+  }
+
+  .budget-copy > span {
+    font-size: 16px;
+  }
+
+  .budget-warning {
+    font-size: 10.5px;
+  }
+
+  .chart-card,
+  .recent-card {
+    padding: 18px 14px;
+  }
+
+  .section-head.simple h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .balance-card {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .balance-card h2 {
+    font-size: 28px;
+  }
+
+  .month-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .month-summary > div {
+    padding: 7px;
+  }
+
+  .month-summary .summary-label {
+    font-size: 10px;
+  }
+
+  .month-summary strong {
+    font-size: 15.5px;
+  }
+
+  .balance-actions button {
+    font-size: 12px;
+  }
+
+  .budget-card,
+  .chart-card,
+  .recent-card {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .donut {
+    flex-basis: 82px;
+    width: 82px;
+    height: 82px;
+    min-width: 82px;
+  }
+
+  .donut > div {
+    width: 59px;
+    height: 59px;
+  }
+}

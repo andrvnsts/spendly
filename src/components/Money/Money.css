@@ -1,0 +1,10 @@
+.money-value {
+    display: inline;
+    white-space: nowrap;
+}
+
+.money-suffix {
+    display: inline-flex;
+    align-items: baseline;
+    margin-left: 0.22em;
+}
